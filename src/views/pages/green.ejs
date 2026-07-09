@@ -1,0 +1,209 @@
+<section class="page-green">
+
+  <!-- Hero -->
+  <div class="green-hero">
+    <div class="hero-glow hero-glow-1"></div>
+    <div class="green-hero-badge">
+      <i data-lucide="globe-2"></i>
+      <span>SDG 13 — Climate Action</span>
+    </div>
+    <h2>Sống xanh<br>tại Hòa Lạc</h2>
+    <p>Cẩm Nang VNU khuyến khích sinh viên thực hiện các hành vi sống xanh trong khuôn viên Hòa Lạc như đi bộ, sử dụng xe buýt, phân loại rác, thu gom pin đúng nơi quy định và giữ gìn không gian xanh.</p>
+  </div>
+
+  <!-- Green Actions -->
+  <div class="section-title"><h3>Hành động xanh</h3></div>
+  <div class="green-actions">
+    <% data.greenActions.forEach(function(action) { %>
+      <div class="green-action-card">
+        <div class="icon-circle icon-green">
+          <i data-lucide="<%= action.icon %>"></i>
+        </div>
+        <div>
+          <h4><%= action.title %></h4>
+          <p><%= action.desc %></p>
+        </div>
+      </div>
+    <% }); %>
+  </div>
+
+  <!-- Chuỗi Xanh -->
+  <div class="section-title">
+    <h3><i data-lucide="calendar-days"></i> Chuỗi Xanh</h3>
+  </div>
+  
+  <div class="green-journey-section">
+    <div class="green-journey-hero">
+      <div class="gj-info">
+        <h4 class="gj-title">Hành Trình 7 Ngày</h4>
+        <p class="gj-desc">Mỗi ngày hoàn thành một hành động xanh nhỏ để xây dựng thói quen bền vững tại Hòa Lạc.</p>
+        <% if (data.streakProgress) { %>
+          <div class="gj-stats">
+            <div class="gj-stat-box">
+              <span class="gj-stat-num"><%= data.streakProgress.completedCount %>/7</span>
+              <span class="gj-stat-lbl">Ngày xanh</span>
+            </div>
+          </div>
+        <% } %>
+      </div>
+      <div class="gj-icon-bg"><i data-lucide="flame"></i></div>
+    </div>
+    
+    <div class="gj-note">
+      <i data-lucide="info"></i> Chuỗi Xanh là tính năng gamification demo nhằm khuyến khích hành vi sống xanh, chưa đo lường tác động môi trường thực tế.
+    </div>
+
+    <% if (data.streakProgress) { %>
+      <% if (data.streakProgress.journeyCompleted) { %>
+        <div class="gj-completed-card">
+          <div class="gj-trophy-icon"><i data-lucide="trophy"></i></div>
+          <h4>Chúc mừng bạn!</h4>
+          <p>Bạn đã hoàn thành Hành Trình 7 Ngày Sống Xanh.</p>
+          <button class="primary-button" onclick="shareStreak()"><i data-lucide="share-2"></i> Chia sẻ thành tích</button>
+        </div>
+      <% } else { %>
+        <div class="green-journey-timeline">
+          <% data.streakChallenges.forEach((ch, idx) => { %>
+            <% 
+              let status = 'locked';
+              if (data.streakProgress.completedDays.includes(ch.day)) {
+                status = 'completed';
+              } else if (ch.day === data.streakProgress.currentDay) {
+                status = 'active';
+              }
+            %>
+            <div class="gj-node-container <%= status %>">
+              <div class="gj-node-line">
+                <% if (idx < data.streakChallenges.length - 1) { %>
+                  <div class="gj-line-bg"></div>
+                  <div class="gj-line-fill" style="height: <%= status === 'completed' ? '100%' : '0%' %>"></div>
+                <% } %>
+              </div>
+              <div class="gj-node-marker">
+                <% if (status === 'completed') { %>
+                  <i data-lucide="check"></i>
+                <% } else if (status === 'active') { %>
+                  <i data-lucide="flame"></i>
+                <% } else { %>
+                  <i data-lucide="lock"></i>
+                <% } %>
+              </div>
+              <div class="gj-node-content" onclick="toggleChallengeDetail(<%= ch.day %>)">
+                <div class="gj-node-header">
+                  <div class="gj-node-day">Ngày <%= ch.day %></div>
+                  <h4 class="gj-node-title"><%= ch.title %></h4>
+                </div>
+                <div class="gj-node-detail" id="gj-detail-<%= ch.day %>" style="display: <%= status === 'active' ? 'block' : 'none' %>">
+                  <p class="gj-node-desc"><%= ch.description %></p>
+                  
+                  <% if (status === 'completed') { %>
+                    <% const record = data.streakProgress.records.find(r => r.challengeDay === ch.day); %>
+                    <div class="gj-completed-info">
+                      <div class="gj-c-time"><i data-lucide="check-circle"></i> Hoàn thành lúc: <%= new Date(record.completedAt).toLocaleString('vi-VN') %></div>
+                      <% if (record.note) { %>
+                        <div class="gj-c-note">"<%= record.note %>"</div>
+                      <% } %>
+                      <% if (record.proofImage) { %>
+                        <img src="<%= record.proofImage %>" class="gj-c-img" alt="Ảnh minh chứng">
+                      <% } %>
+                    </div>
+                  <% } else if (status === 'active') { %>
+                    <form action="/green/streak/complete" method="POST" enctype="multipart/form-data" class="gj-form">
+                      <input type="hidden" name="challengeDay" value="<%= ch.day %>">
+                      
+                      <label class="gj-upload-box">
+                        <input type="file" name="proofImage" accept="image/*" onchange="previewUpload(this, <%= ch.day %>)" hidden>
+                        <i data-lucide="upload-cloud"></i>
+                        <span>Tải ảnh minh chứng</span>
+                        <small>Không bắt buộc, dùng để lưu lại hành động xanh của bạn.</small>
+                      </label>
+                      <div id="gj-preview-<%= ch.day %>" class="gj-preview-name"></div>
+                      
+                      <textarea name="note" class="gj-textarea" placeholder="Ghi chú thêm (không bắt buộc)..." rows="2"></textarea>
+                      
+                      <button type="submit" class="primary-button full-width"><i data-lucide="check"></i> Hoàn thành thử thách</button>
+                    </form>
+                  <% } else { %>
+                    <div class="gj-locked-msg"><i data-lucide="lock"></i> Hoàn thành các ngày trước để mở thử thách này.</div>
+                  <% } %>
+                </div>
+              </div>
+            </div>
+          <% }); %>
+        </div>
+      <% } %>
+    <% } else { %>
+      <div class="gj-login-prompt">
+        <i data-lucide="lock"></i>
+        <p>Vui lòng đăng nhập để tham gia Hành Trình 7 Ngày Chuỗi Xanh.</p>
+        <a href="/login" class="primary-button">Đăng nhập ngay</a>
+      </div>
+    <% } %>
+  </div>
+  
+  <script>
+    function toggleChallengeDetail(day) {
+      const detail = document.getElementById('gj-detail-' + day);
+      if (detail) {
+        detail.style.display = detail.style.display === 'none' ? 'block' : 'none';
+      }
+    }
+    
+    function previewUpload(input, day) {
+      const preview = document.getElementById('gj-preview-' + day);
+      if (input.files && input.files[0]) {
+        preview.textContent = 'Đã chọn file: ' + input.files[0].name;
+        preview.style.display = 'block';
+      } else {
+        preview.style.display = 'none';
+      }
+    }
+    
+    function shareStreak() {
+      const text = "Mình đã hoàn thành Hành Trình 7 Ngày Sống Xanh tại Cẩm Nang VNU! Tìm đường nhanh hơn - Sống xanh mỗi ngày.";
+      if (navigator.share) {
+        navigator.share({
+          title: "Chuỗi Xanh - Cẩm Nang VNU",
+          text: text,
+          url: window.location.origin + "/green"
+        }).catch(err => console.error(err));
+      } else {
+        navigator.clipboard.writeText(text + " " + window.location.origin + "/green");
+        alert("Đã sao chép nội dung chia sẻ vào khay nhớ tạm!");
+      }
+    }
+  </script>
+
+  <!-- SDG Info -->
+  <div class="section-title"><h3>Mục tiêu phát triển bền vững</h3></div>
+  <div class="sdg-cards">
+    <div class="sdg-info-card sdg-13-card">
+      <div class="sdg-num">13</div>
+      <div class="sdg-body">
+        <div class="sdg-role">Trọng tâm</div>
+        <h4>Hành động vì Khí hậu</h4>
+        <p>Thực hiện hành động khẩn cấp để chống biến đổi khí hậu và tác động của nó.</p>
+      </div>
+    </div>
+    <div class="sdg-info-card sdg-11-card">
+      <div class="sdg-num">11</div>
+      <div class="sdg-body">
+        <div class="sdg-role">Bổ trợ</div>
+        <h4>Thành phố Bền vững</h4>
+        <p>Xây dựng cộng đồng an toàn, linh hoạt và bền vững tại campus Hòa Lạc.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTAs -->
+  <div style="padding: 20px 16px 0; display:flex; flex-direction:column; gap:10px;">
+    <a href="/map" class="primary-button full-width">
+      <i data-lucide="map"></i> Xem điểm xanh trên bản đồ
+    </a>
+    <a href="/report" class="secondary-button full-width">
+      <i data-lucide="message-square"></i> Gửi phản ánh môi trường
+    </a>
+  </div>
+
+  <%- include('../partials/footer') %>
+</section>

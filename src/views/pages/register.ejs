@@ -1,0 +1,87 @@
+<section class="page-auth">
+  <div class="auth-header">
+    <a href="/" class="auth-brand">
+      <div class="auth-brand-icon">
+        <i data-lucide="book-open"></i>
+      </div>
+      <div class="auth-brand-text">
+        <span class="auth-brand-name">VNU Trong Tầm Tay</span>
+        <span class="auth-brand-sub">Cẩm nang số xanh</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="auth-body">
+    <div class="auth-icon-circle">
+      <i data-lucide="user-plus"></i>
+    </div>
+    <h2 class="auth-title">Tạo tài khoản sinh viên</h2>
+    <p class="auth-subtitle">Sử dụng mã sinh viên để cá nhân hóa trải nghiệm trên VNU Trong Tầm Tay.</p>
+
+    <% if (data.error) { %>
+      <div class="msg-error">
+        <i data-lucide="alert-circle"></i>
+        <%= data.error %>
+      </div>
+    <% } %>
+
+    <form method="POST" action="/register" class="auth-form" id="registerForm">
+      <div class="form-group">
+        <label class="form-label">
+          <i data-lucide="id-card" class="form-label-icon"></i>
+          Mã sinh viên
+        </label>
+        <input type="text" name="studentId" class="form-input" placeholder="VD: 23020001" required
+          value="<%= (data.formData && data.formData.studentId) ? data.formData.studentId : '' %>">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">
+          <i data-lucide="user" class="form-label-icon"></i>
+          Họ và tên
+        </label>
+        <input type="text" name="fullName" class="form-input" placeholder="Nguyễn Văn A" required
+          value="<%= (data.formData && data.formData.fullName) ? data.formData.fullName : '' %>">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">
+          <i data-lucide="mail" class="form-label-icon"></i>
+          Email
+        </label>
+        <input type="email" name="email" class="form-input" placeholder="email@example.com" required
+          value="<%= (data.formData && data.formData.email) ? data.formData.email : '' %>">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">
+          <i data-lucide="lock" class="form-label-icon"></i>
+          Mật khẩu
+        </label>
+        <input type="password" name="password" class="form-input" placeholder="Tối thiểu 6 ký tự" autocomplete="new-password" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">
+          <i data-lucide="lock" class="form-label-icon"></i>
+          Nhập lại mật khẩu
+        </label>
+        <input type="password" name="confirmPassword" class="form-input" placeholder="Xác nhận mật khẩu" autocomplete="new-password" required>
+      </div>
+
+      <button type="submit" class="primary-button full-width auth-btn">
+        <i data-lucide="user-plus"></i>
+        Đăng ký
+      </button>
+    </form>
+
+    <div class="auth-switch">
+      Đã có tài khoản? <a href="/login">Đăng nhập</a>
+    </div>
+
+    <div class="auth-note">
+      <i data-lucide="info" class="auth-note-icon"></i>
+      <span>Tài khoản trong bản demo được lưu cục bộ, chưa xác thực với hệ thống chính thức của VNU.</span>
+    </div>
+  </div>
+</section>

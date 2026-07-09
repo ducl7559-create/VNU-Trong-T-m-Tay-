@@ -1,0 +1,93 @@
+<section class="page-profile">
+
+  <!-- Profile Card -->
+  <div class="profile-hero">
+    <div class="hero-glow hero-glow-1"></div>
+    <div class="hero-glow hero-glow-2"></div>
+    <div class="profile-hero-inner">
+      <div class="profile-avatar">
+        <i data-lucide="user"></i>
+      </div>
+      <h2 class="profile-name"><%= data.user.fullName %></h2>
+      <div class="profile-student-id">
+        <i data-lucide="id-card"></i>
+        <span><%= data.user.studentId %></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info Card -->
+  <div class="profile-info-card">
+    <div class="profile-info-row">
+      <div class="icon-circle icon-green"><i data-lucide="id-card"></i></div>
+      <div class="profile-info-data">
+        <span class="profile-info-label">Mã sinh viên</span>
+        <span class="profile-info-value"><%= data.user.studentId %></span>
+      </div>
+    </div>
+    <div class="profile-info-row">
+      <div class="icon-circle icon-blue"><i data-lucide="mail"></i></div>
+      <div class="profile-info-data">
+        <span class="profile-info-label">Email</span>
+        <span class="profile-info-value"><%= data.user.email %></span>
+      </div>
+    </div>
+    <div class="profile-info-row">
+      <div class="icon-circle icon-teal"><i data-lucide="shield"></i></div>
+      <div class="profile-info-data">
+        <span class="profile-info-label">Vai trò</span>
+        <span class="profile-info-value"><%= data.user.role === 'student' ? 'Sinh viên' : data.user.role %></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="section-title"><h3>Truy cập nhanh</h3></div>
+  <div class="suggest-list">
+    <a href="/map" class="suggest-item">
+      <div class="icon-circle icon-green"><i data-lucide="map"></i></div>
+      <span>Xem bản đồ xanh</span>
+      <i data-lucide="chevron-right" class="suggest-arrow"></i>
+    </a>
+    <a href="/locations" class="suggest-item">
+      <div class="icon-circle icon-blue"><i data-lucide="map-pin"></i></div>
+      <span>Tra cứu địa điểm</span>
+      <i data-lucide="chevron-right" class="suggest-arrow"></i>
+    </a>
+    <a href="/report" class="suggest-item">
+      <div class="icon-circle icon-orange"><i data-lucide="message-square-warning"></i></div>
+      <span>Gửi phản ánh</span>
+      <i data-lucide="chevron-right" class="suggest-arrow"></i>
+    </a>
+    <a href="/green" class="suggest-item">
+      <div class="icon-circle icon-teal"><i data-lucide="leaf"></i></div>
+      <span>Sống xanh</span>
+      <i data-lucide="chevron-right" class="suggest-arrow"></i>
+    </a>
+  </div>
+
+  <!-- Placeholder Sections -->
+  <div class="section-title"><h3>Địa điểm đã quan tâm</h3></div>
+  <div class="profile-placeholder-card">
+    <i data-lucide="bookmark" class="profile-placeholder-icon"></i>
+    <p>Sẽ phát triển trong phiên bản sau</p>
+  </div>
+
+  <div class="section-title"><h3>Phản ánh của tôi</h3></div>
+  <div class="profile-placeholder-card">
+    <i data-lucide="message-square" class="profile-placeholder-icon"></i>
+    <p>Sẽ phát triển trong phiên bản sau</p>
+  </div>
+
+  <!-- Logout -->
+  <div class="profile-logout-wrap">
+    <form method="POST" action="/logout">
+      <button type="submit" class="profile-logout-btn">
+        <i data-lucide="log-out"></i>
+        Đăng xuất
+      </button>
+    </form>
+  </div>
+
+  <%- include('../partials/footer') %>
+</section>

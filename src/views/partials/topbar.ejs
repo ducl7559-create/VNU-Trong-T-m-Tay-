@@ -1,0 +1,27 @@
+<header class="app-header">
+  <a href="/" class="header-left">
+    <div class="header-logo">
+      <i data-lucide="book-open"></i>
+    </div>
+    <div class="header-brand">
+      <span class="header-title">VNU Trong Tầm Tay</span>
+      <span class="header-sub">Hòa Lạc</span>
+    </div>
+  </a>
+  <div class="header-right">
+    <% if (typeof currentUser !== 'undefined' && currentUser) { %>
+      <a href="/profile" class="header-user-btn" aria-label="Hồ sơ cá nhân">
+        <i data-lucide="user"></i>
+        <span class="header-user-name"><%= currentUser.studentId %></span>
+      </a>
+    <% } else { %>
+      <a href="/login" class="header-login-btn" aria-label="Đăng nhập">
+        <i data-lucide="log-in"></i>
+        <span>Đăng nhập</span>
+      </a>
+    <% } %>
+    <a href="/about" class="header-btn" aria-label="Giới thiệu">
+      <i data-lucide="info"></i>
+    </a>
+  </div>
+</header>

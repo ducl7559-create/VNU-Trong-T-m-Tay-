@@ -1,0 +1,56 @@
+<section class="page-guide">
+  <div class="page-header">
+    <h2><i data-lucide="book-open"></i> Cẩm nang Sinh viên</h2>
+    <p class="page-header-sub">Hướng dẫn sinh hoạt tại Hòa Lạc</p>
+  </div>
+
+  <div class="guide-list">
+    <% data.guides.forEach(function(guide, index) { %>
+      <div class="guide-card" data-guide-id="<%= guide.id %>">
+        <div class="guide-card-header" onclick="toggleGuide(this)">
+          <div class="icon-circle icon-green">
+            <i data-lucide="book-open"></i>
+          </div>
+          <div class="guide-card-info">
+            <div class="guide-card-title"><%= guide.title %></div>
+            <div class="guide-card-summary"><%= guide.summary %></div>
+          </div>
+          <div class="guide-toggle">
+            <i data-lucide="chevron-down"></i>
+          </div>
+        </div>
+        <div class="guide-card-body">
+          <div class="guide-content-list">
+            <% guide.content.forEach(function(item) { %>
+              <div class="guide-content-item">
+                <div class="guide-bullet"></div>
+                <span><%= item %></span>
+              </div>
+            <% }); %>
+          </div>
+        </div>
+      </div>
+    <% }); %>
+  </div>
+
+  <div class="section-title"><h3>Khám phá thêm</h3></div>
+  <div class="suggest-list" style="padding-bottom: 8px;">
+    <a href="/map" class="suggest-item">
+      <div class="icon-circle icon-green"><i data-lucide="map"></i></div>
+      <span>Xem bản đồ campus</span>
+      <i data-lucide="chevron-right" class="suggest-arrow"></i>
+    </a>
+    <a href="/locations" class="suggest-item">
+      <div class="icon-circle icon-blue"><i data-lucide="map-pin"></i></div>
+      <span>Tìm địa điểm</span>
+      <i data-lucide="chevron-right" class="suggest-arrow"></i>
+    </a>
+    <a href="/green" class="suggest-item">
+      <div class="icon-circle icon-teal"><i data-lucide="leaf"></i></div>
+      <span>Sống xanh Hòa Lạc</span>
+      <i data-lucide="chevron-right" class="suggest-arrow"></i>
+    </a>
+  </div>
+
+  <%- include('../partials/footer') %>
+</section>

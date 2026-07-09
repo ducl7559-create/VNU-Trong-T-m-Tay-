@@ -1,0 +1,616 @@
+[
+  {
+    "id": 1,
+    "name": "Trường Đại học Công nghệ (UET)",
+    "category": "study",
+    "type": "Khu học tập",
+    "description": "Trường đào tạo Công nghệ thông tin, Điện tử viễn thông, Cơ học kỹ thuật và các ngành kỹ thuật công nghệ.",
+    "note": "Dữ liệu vị trí đang ở giai đoạn bản mẫu.",
+    "positions": {
+      "phan-khu": {
+        "x": 820,
+        "y": 420
+      },
+      "quy-hoach": {
+        "x": 790,
+        "y": 390
+      }
+    },
+    "roomPreview": {
+      "enabled": false
+    },
+    "shortName": "UET"
+  },
+  {
+    "id": 2,
+    "name": "Trường Đại học Khoa học Tự nhiên (HUS)",
+    "category": "study",
+    "type": "Khu học tập",
+    "description": "Trường đào tạo Toán, Vật lý, Hóa học, Sinh học, Địa chất và các ngành khoa học cơ bản.",
+    "note": "Dữ liệu vị trí đang ở giai đoạn bản mẫu.",
+    "positions": {
+      "phan-khu": {
+        "x": 680,
+        "y": 350
+      },
+      "quy-hoach": {
+        "x": 660,
+        "y": 330
+      }
+    },
+    "roomPreview": {
+      "enabled": false
+    },
+    "shortName": "HUS"
+  },
+  {
+    "id": 3,
+    "name": "Trường Đại học Khoa học Xã hội và Nhân văn (USSH)",
+    "category": "study",
+    "type": "Khu học tập",
+    "description": "Trường đào tạo các ngành Xã hội học, Báo chí, Ngôn ngữ học, Lịch sử, Triết học và Tâm lý học.",
+    "note": "Dữ liệu vị trí đang ở giai đoạn bản mẫu.",
+    "positions": {
+      "phan-khu": {
+        "x": 540,
+        "y": 380
+      },
+      "quy-hoach": {
+        "x": 520,
+        "y": 360
+      }
+    },
+    "shortName": "USSH",
+    "roomPreview": {
+      "enabled": true,
+      "isDemo": true,
+      "title": "Không gian học tập USSH",
+      "description": "Ảnh trong mục này là hình ảnh concept minh họa cho tính năng Room Preview. Ảnh thực tế của USSH tại Hòa Lạc sẽ được cập nhật khi có dữ liệu chính thức.",
+      "categories": [
+        {
+          "id": "overview",
+          "label": "Tổng quan",
+          "icon": "building-2",
+          "images": [
+            {
+              "src": "/images/rooms/ussh-exterior-overview.png",
+              "caption": "Ảnh concept tổng quan tòa nhà USSH"
+            }
+          ]
+        },
+        {
+          "id": "entrance",
+          "label": "Lối vào",
+          "icon": "door-open",
+          "images": [
+            {
+              "src": "/images/rooms/ussh-main-entrance.png",
+              "caption": "Ảnh concept lối vào chính"
+            }
+          ]
+        },
+        {
+          "id": "hallway",
+          "label": "Hành lang",
+          "icon": "move-right",
+          "images": [
+            {
+              "src": "/images/rooms/ussh-hallway.png",
+              "caption": "Ảnh concept hành lang học tập"
+            }
+          ]
+        },
+        {
+          "id": "classroom",
+          "label": "Phòng học",
+          "icon": "presentation",
+          "images": [
+            {
+              "src": "/images/rooms/ussh-classroom-wide.png",
+              "caption": "Ảnh concept phòng học góc rộng"
+            },
+            {
+              "src": "/images/rooms/ussh-classroom-front.png",
+              "caption": "Ảnh concept khu vực bảng và máy chiếu"
+            }
+          ]
+        },
+        {
+          "id": "study",
+          "label": "Khu tự học",
+          "icon": "book-open",
+          "images": [
+            {
+              "src": "/images/rooms/ussh-study-lounge.png",
+              "caption": "Ảnh concept khu tự học"
+            }
+          ]
+        },
+        {
+          "id": "atrium",
+          "label": "Sảnh - cầu thang",
+          "icon": "stairs",
+          "images": [
+            {
+              "src": "/images/rooms/ussh-atrium-stairs.png",
+              "caption": "Ảnh concept sảnh và cầu thang"
+            }
+          ]
+        },
+        {
+          "id": "signage",
+          "label": "Biển chỉ dẫn",
+          "icon": "signpost",
+          "images": [
+            {
+              "src": "/images/rooms/ussh-room-signage.png",
+              "caption": "Ảnh concept biển chỉ dẫn phòng học"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 4,
+    "name": "Trường Đại học Ngoại ngữ (ULIS)",
+    "category": "study",
+    "type": "Khu học tập",
+    "description": "Trường đào tạo Tiếng Anh, Tiếng Nhật, Tiếng Trung, Tiếng Hàn, Tiếng Pháp và các ngành ngôn ngữ quốc tế.",
+    "note": "Dữ liệu vị trí đang ở giai đoạn bản mẫu.",
+    "positions": {
+      "phan-khu": {
+        "x": 600,
+        "y": 460
+      },
+      "quy-hoach": {
+        "x": 580,
+        "y": 440
+      }
+    },
+    "roomPreview": {
+      "enabled": false
+    },
+    "shortName": "ULIS"
+  },
+  {
+    "id": 5,
+    "name": "Trường Đại học Giáo dục (UEd)",
+    "category": "study",
+    "type": "Khu học tập",
+    "description": "Trường đào tạo các ngành Sư phạm, Khoa học giáo dục, Quản lý giáo dục.",
+    "note": "Dữ liệu vị trí đang ở giai đoạn bản mẫu.",
+    "positions": {
+      "phan-khu": {
+        "x": 720,
+        "y": 500
+      },
+      "quy-hoach": {
+        "x": 700,
+        "y": 480
+      }
+    },
+    "roomPreview": {
+      "enabled": false
+    },
+    "shortName": "UEd"
+  },
+  {
+    "id": 6,
+    "name": "Khu Trung tâm Hòa Lạc",
+    "category": "support",
+    "type": "Khu dịch vụ",
+    "description": "Trung tâm hành chính, nơi tập trung các dịch vụ hỗ trợ sinh viên, văn phòng tiếp nhận và khu sinh hoạt chung.",
+    "note": "Dữ liệu vị trí đang ở giai đoạn bản mẫu.",
+    "positions": {
+      "phan-khu": {
+        "x": 650,
+        "y": 420
+      },
+      "quy-hoach": {
+        "x": 630,
+        "y": 400
+      }
+    },
+    "roomPreview": {
+      "enabled": false
+    },
+    "shortName": "Trung tâm"
+  },
+  {
+    "id": 7,
+    "name": "Ký túc xá Sinh viên - Khu A",
+    "category": "support",
+    "type": "Khu lưu trú",
+    "description": "Khu ký túc xá dành cho sinh viên, gồm phòng 4-6 người, có khu giặt chung và khu sinh hoạt cộng đồng.",
+    "note": "Dữ liệu vị trí đang ở giai đoạn bản mẫu.",
+    "positions": {
+      "phan-khu": {
+        "x": 480,
+        "y": 300
+      },
+      "quy-hoach": {
+        "x": 460,
+        "y": 280
+      }
+    },
+    "roomPreview": {
+      "enabled": false
+    },
+    "shortName": "KTX"
+  },
+  {
+    "id": 8,
+    "name": "Ký túc xá Sinh viên - Khu B",
+    "category": "support",
+    "type": "Khu lưu trú",
+    "description": "Khu ký túc xá mới xây, trang bị hiện đại hơn, có hệ thống phân loại rác tại nguồn.",
+    "note": "Dữ liệu vị trí đang ở giai đoạn bản mẫu.",
+    "positions": {
+      "phan-khu": {
+        "x": 500,
+        "y": 260
+      },
+      "quy-hoach": {
+        "x": 480,
+        "y": 240
+      }
+    },
+    "roomPreview": {
+      "enabled": false
+    },
+    "shortName": "KTX"
+  },
+  {
+    "id": 9,
+    "name": "Nhà ăn Sinh viên số 1",
+    "category": "food",
+    "type": "Khu ăn uống",
+    "description": "Nhà ăn lớn phục vụ cơm suất, bún, phở, đồ ăn nhanh với giá sinh viên từ 15.000đ - 35.000đ/suất.",
+    "note": "Dữ liệu vị trí đang ở giai đoạn bản mẫu.",
+    "positions": {
+      "phan-khu": {
+        "x": 620,
+        "y": 380
+      },
+      "quy-hoach": {
+        "x": 600,
+        "y": 360
+      }
+    },
+    "roomPreview": {
+      "enabled": false
+    },
+    "shortName": "Nhà ăn"
+  },
+  {
+    "id": 10,
+    "name": "Nhà ăn Sinh viên số 2",
+    "category": "food",
+    "type": "Khu ăn uống",
+    "description": "Nhà ăn khu vực phía Nam, chuyên các món ăn miền Trung và miền Nam. Giá từ 20.000đ - 40.000đ/suất.",
+    "note": "Dữ liệu vị trí đang ở giai đoạn bản mẫu.",
+    "positions": {
+      "phan-khu": {
+        "x": 750,
+        "y": 470
+      },
+      "quy-hoach": {
+        "x": 730,
+        "y": 450
+      }
+    },
+    "roomPreview": {
+      "enabled": false
+    },
+    "shortName": "Nhà ăn"
+  },
+  {
+    "id": 11,
+    "name": "Căng tin & Cà phê Campus",
+    "category": "food",
+    "type": "Khu ăn uống",
+    "description": "Căng tin nhỏ bán đồ uống, bánh mì, snack. Có wifi miễn phí và chỗ ngồi ngoài trời. Ưu tiên cốc tái sử dụng.",
+    "note": "Dữ liệu vị trí đang ở giai đoạn bản mẫu.",
+    "positions": {
+      "phan-khu": {
+        "x": 670,
+        "y": 440
+      },
+      "quy-hoach": {
+        "x": 650,
+        "y": 420
+      }
+    },
+    "roomPreview": {
+      "enabled": false
+    },
+    "shortName": "Căng tin"
+  },
+  {
+    "id": 12,
+    "name": "Trạm xe buýt Hòa Lạc (Cổng chính)",
+    "category": "transport",
+    "type": "Điểm giao thông",
+    "description": "Trạm xe buýt trung tâm. Tuyến 74 và 107 đi về nội thành Hà Nội. Tần suất 15-20 phút/chuyến giờ cao điểm.",
+    "note": "Dữ liệu vị trí đang ở giai đoạn bản mẫu.",
+    "positions": {
+      "phan-khu": {
+        "x": 400,
+        "y": 420
+      },
+      "quy-hoach": {
+        "x": 380,
+        "y": 400
+      }
+    },
+    "roomPreview": {
+      "enabled": false
+    },
+    "shortName": "Bus"
+  },
+  {
+    "id": 13,
+    "name": "Trạm xe buýt nội khu (Khu KTX)",
+    "category": "transport",
+    "type": "Điểm giao thông",
+    "description": "Điểm dừng xe buýt nội khu gần ký túc xá. Xe buýt miễn phí nối các khu vực trong campus.",
+    "note": "Dữ liệu vị trí đang ở giai đoạn bản mẫu.",
+    "positions": {
+      "phan-khu": {
+        "x": 470,
+        "y": 310
+      },
+      "quy-hoach": {
+        "x": 450,
+        "y": 290
+      }
+    },
+    "roomPreview": {
+      "enabled": false
+    },
+    "shortName": "Bus"
+  },
+  {
+    "id": 14,
+    "name": "Bãi gửi xe máy & xe đạp",
+    "category": "transport",
+    "type": "Điểm giao thông",
+    "description": "Bãi gửi xe có mái che, camera an ninh 24/7. Phí gửi xe máy 3.000đ/lượt, xe đạp miễn phí.",
+    "note": "Dữ liệu vị trí đang ở giai đoạn bản mẫu.",
+    "positions": {
+      "phan-khu": {
+        "x": 580,
+        "y": 400
+      },
+      "quy-hoach": {
+        "x": 560,
+        "y": 380
+      }
+    },
+    "roomPreview": {
+      "enabled": false
+    },
+    "shortName": "Gửi xe"
+  },
+  {
+    "id": 15,
+    "name": "Khu tự học 24/7",
+    "category": "study",
+    "type": "Khu học tập",
+    "description": "Phòng tự học mở cửa 24/7, có điều hòa, ổ cắm sạc, wifi tốc độ cao. Yên tĩnh tuyệt đối.",
+    "note": "Dữ liệu vị trí đang ở giai đoạn bản mẫu.",
+    "positions": {
+      "phan-khu": {
+        "x": 640,
+        "y": 360
+      },
+      "quy-hoach": {
+        "x": 620,
+        "y": 340
+      }
+    },
+    "roomPreview": {
+      "enabled": false
+    },
+    "shortName": "Tự học"
+  },
+  {
+    "id": 16,
+    "name": "Thư viện Trung tâm Hòa Lạc",
+    "category": "study",
+    "type": "Khu học tập",
+    "description": "Thư viện 3 tầng, có khu đọc sách, khu máy tính, phòng học nhóm. Mượn sách bằng thẻ sinh viên.",
+    "note": "Dữ liệu vị trí đang ở giai đoạn bản mẫu.",
+    "positions": {
+      "phan-khu": {
+        "x": 660,
+        "y": 400
+      },
+      "quy-hoach": {
+        "x": 640,
+        "y": 380
+      }
+    },
+    "roomPreview": {
+      "enabled": false
+    },
+    "shortName": "Thư viện"
+  },
+  {
+    "id": 17,
+    "name": "Phòng Y tế Sinh viên",
+    "category": "support",
+    "type": "Hỗ trợ sinh viên",
+    "description": "Phòng y tế khám bệnh cơ bản miễn phí cho sinh viên. Có thuốc sơ cứu, tư vấn sức khỏe. Mở 7:30-17:00.",
+    "note": "Dữ liệu vị trí đang ở giai đoạn bản mẫu.",
+    "positions": {
+      "phan-khu": {
+        "x": 630,
+        "y": 430
+      },
+      "quy-hoach": {
+        "x": 610,
+        "y": 410
+      }
+    },
+    "roomPreview": {
+      "enabled": false
+    },
+    "shortName": "Y tế"
+  },
+  {
+    "id": 18,
+    "name": "Điểm phân loại rác tái chế",
+    "category": "green",
+    "type": "Sống xanh",
+    "description": "Trạm phân loại rác với 4 thùng: hữu cơ (xanh lá), tái chế (vàng), nguy hại (đỏ), còn lại (xám). Có hướng dẫn chi tiết.",
+    "note": "Dữ liệu vị trí đang ở giai đoạn bản mẫu.",
+    "positions": {
+      "phan-khu": {
+        "x": 550,
+        "y": 340
+      },
+      "quy-hoach": {
+        "x": 530,
+        "y": 320
+      }
+    },
+    "roomPreview": {
+      "enabled": false
+    },
+    "shortName": "Rác"
+  },
+  {
+    "id": 19,
+    "name": "Điểm thu gom pin & rác điện tử",
+    "category": "green",
+    "type": "Sống xanh",
+    "description": "Điểm thu gom pin cũ, sạc dự phòng hỏng, và rác thải điện tử. Xử lý đúng cách, tránh ô nhiễm đất và nước.",
+    "note": "Dữ liệu vị trí đang ở giai đoạn bản mẫu.",
+    "positions": {
+      "phan-khu": {
+        "x": 560,
+        "y": 360
+      },
+      "quy-hoach": {
+        "x": 540,
+        "y": 340
+      }
+    },
+    "roomPreview": {
+      "enabled": false
+    },
+    "shortName": "Pin"
+  },
+  {
+    "id": 20,
+    "name": "Khu cây xanh & Vườn sinh thái",
+    "category": "green",
+    "type": "Sống xanh",
+    "description": "Vườn cây xanh do CLB Môi trường quản lý. Có khu trồng rau sạch, khu thực hành compost, và đường dạo mát.",
+    "note": "Dữ liệu vị trí đang ở giai đoạn bản mẫu.",
+    "positions": {
+      "phan-khu": {
+        "x": 500,
+        "y": 450
+      },
+      "quy-hoach": {
+        "x": 480,
+        "y": 430
+      }
+    },
+    "roomPreview": {
+      "enabled": false
+    },
+    "shortName": "Vườn"
+  },
+  {
+    "id": 21,
+    "name": "Tuyến đi bộ xanh (Green Walk)",
+    "category": "green",
+    "type": "Sống xanh",
+    "description": "Tuyến đi bộ có cây xanh che bóng nối từ KTX đến khu học tập. Khuyến khích đi bộ thay xe máy để giảm CO2.",
+    "note": "Dữ liệu vị trí đang ở giai đoạn bản mẫu.",
+    "positions": {
+      "phan-khu": {
+        "x": 520,
+        "y": 380
+      },
+      "quy-hoach": {
+        "x": 500,
+        "y": 360
+      }
+    },
+    "roomPreview": {
+      "enabled": false
+    },
+    "shortName": "Green Walk"
+  },
+  {
+    "id": 22,
+    "name": "Sân vận động & Khu thể thao",
+    "category": "support",
+    "type": "Khu thể thao",
+    "description": "Sân bóng đá, sân cầu lông, bóng rổ và đường chạy bộ. Đèn chiếu sáng bằng năng lượng mặt trời.",
+    "note": "Dữ liệu vị trí đang ở giai đoạn bản mẫu.",
+    "positions": {
+      "phan-khu": {
+        "x": 780,
+        "y": 300
+      },
+      "quy-hoach": {
+        "x": 760,
+        "y": 280
+      }
+    },
+    "roomPreview": {
+      "enabled": false
+    },
+    "shortName": "Sân vận động"
+  },
+  {
+    "id": 23,
+    "name": "Cửa hàng tiện lợi & ATM",
+    "category": "food",
+    "type": "Khu dịch vụ",
+    "description": "Cửa hàng tiện lợi bán đồ dùng cá nhân, thực phẩm đóng gói. Có cây ATM ngân hàng Vietcombank và BIDV.",
+    "note": "Dữ liệu vị trí đang ở giai đoạn bản mẫu.",
+    "positions": {
+      "phan-khu": {
+        "x": 610,
+        "y": 410
+      },
+      "quy-hoach": {
+        "x": 590,
+        "y": 390
+      }
+    },
+    "roomPreview": {
+      "enabled": false
+    },
+    "shortName": "Tiện lợi"
+  },
+  {
+    "id": 24,
+    "name": "Trạm nước uống miễn phí",
+    "category": "green",
+    "type": "Sống xanh",
+    "description": "Trạm cung cấp nước uống lọc RO miễn phí. Mang bình cá nhân để giảm rác chai nhựa. Có 5 trạm trong campus.",
+    "note": "Dữ liệu vị trí đang ở giai đoạn bản mẫu.",
+    "positions": {
+      "phan-khu": {
+        "x": 640,
+        "y": 390
+      },
+      "quy-hoach": {
+        "x": 620,
+        "y": 370
+      }
+    },
+    "roomPreview": {
+      "enabled": false
+    },
+    "shortName": "Nước"
+  }
+]

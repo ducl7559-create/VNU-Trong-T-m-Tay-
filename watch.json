@@ -1,0 +1,20 @@
+{
+  "install": {
+    "include": [
+      "^package\\.json$"
+    ]
+  },
+  "restart": {
+    "exclude": [
+      "^public/",
+      "^src/data/",
+      "^src/public/uploads/",
+      "\\.json$"
+    ],
+    "include": [
+      "\\.js$",
+      "\\.ejs$"
+    ]
+  },
+  "throttle": 1000
+}

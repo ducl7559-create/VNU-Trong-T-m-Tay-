@@ -1,0 +1,100 @@
+<section class="page-home">
+
+  <!-- Hero Card -->
+  <div class="hero-card">
+    <div class="hero-glow hero-glow-1"></div>
+    <div class="hero-glow hero-glow-2"></div>
+    <div class="hero-inner">
+      <div class="hero-top">
+        <div class="hero-icon-circle">
+          <i data-lucide="book-open"></i>
+        </div>
+        <div class="hero-sdg-badge">
+          <i data-lucide="globe-2"></i>
+          <span>SDG 13 · SDG 11</span>
+        </div>
+      </div>
+      <h1 class="hero-title">VNU Trong Tầm Tay</h1>
+      <br>
+      <p class="hero-subtitle">VNU at Your Fingertips</p>
+      <p class="hero-slogan">Tìm nhanh – Sống xanh</p>
+      <p class="hero-desc">Cẩm nang số hỗ trợ tân sinh viên tra cứu bản đồ, tìm địa điểm, xem hướng dẫn sinh hoạt và thực hiện thử thách xanh trong không gian VNU, đặc biệt tại Hòa Lạc.</p>
+      <a href="/map" class="primary-button">
+        <i data-lucide="map"></i>
+        Mở bản đồ xanh
+      </a>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="section-title">
+    <h3>Bạn muốn làm gì hôm nay?</h3>
+  </div>
+  <div class="action-grid">
+    <a href="/map" class="action-card">
+      <div class="icon-circle icon-green"><i data-lucide="map" class="action-icon"></i></div>
+      <h4>Bản đồ xanh</h4>
+      <p>Khám phá campus Hòa Lạc</p>
+    </a>
+    <a href="/locations" class="action-card">
+      <div class="icon-circle icon-blue"><i data-lucide="map-pin" class="action-icon"></i></div>
+      <h4>Tìm địa điểm</h4>
+      <p>Ăn uống, học tập, di chuyển</p>
+    </a>
+    <a href="/guide" class="action-card">
+      <div class="icon-circle icon-orange"><i data-lucide="book-open" class="action-icon"></i></div>
+      <h4>Cẩm nang</h4>
+      <p>Hướng dẫn sinh hoạt A-Z</p>
+    </a>
+    <a href="/green" class="action-card">
+      <div class="icon-circle icon-teal"><i data-lucide="leaf" class="action-icon"></i></div>
+      <h4>Sống xanh</h4>
+      <p>Mẹo giảm phát thải carbon</p>
+    </a>
+  </div>
+
+  <!-- SDG Highlight -->
+  <div class="section-title">
+    <h3>Trọng tâm dự án</h3>
+  </div>
+  <div class="sdg-highlight">
+    <div class="icon-circle">
+      <i data-lucide="globe-2"></i>
+    </div>
+    <div>
+      <div class="sdg-hl-badge">Climate Action</div>
+      <h4 class="sdg-hl-title">SDG 13 — Hành động vì khí hậu</h4>
+      <p class="sdg-hl-desc">Khuyến khích đi bộ, dùng xe buýt, phân loại rác và thu gom pin đúng nơi quy định.</p>
+    </div>
+  </div>
+
+  <!-- Suggestions -->
+  <div class="section-title">
+    <h3>Gợi ý nhanh</h3>
+    <a href="/locations" class="section-more">Xem thêm</a>
+  </div>
+  <div class="suggest-list">
+    <a href="/locations?category=study" class="suggest-item">
+      <div class="icon-circle icon-green"><i data-lucide="graduation-cap"></i></div>
+      <span>Tìm phòng học</span>
+      <i data-lucide="chevron-right" class="suggest-arrow"></i>
+    </a>
+    <a href="/locations?category=transport" class="suggest-item">
+      <div class="icon-circle icon-blue"><i data-lucide="bus"></i></div>
+      <span>Tìm trạm xe buýt</span>
+      <i data-lucide="chevron-right" class="suggest-arrow"></i>
+    </a>
+    <a href="/locations?category=green" class="suggest-item">
+      <div class="icon-circle icon-teal"><i data-lucide="trees"></i></div>
+      <span>Tìm điểm xanh</span>
+      <i data-lucide="chevron-right" class="suggest-arrow"></i>
+    </a>
+    <a href="/report" class="suggest-item">
+      <div class="icon-circle icon-red"><i data-lucide="alert-circle"></i></div>
+      <span>Gửi phản ánh</span>
+      <i data-lucide="chevron-right" class="suggest-arrow"></i>
+    </a>
+  </div>
+
+  <%- include('../partials/footer') %>
+</section>

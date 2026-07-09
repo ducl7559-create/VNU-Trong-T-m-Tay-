@@ -1,0 +1,32 @@
+{
+  "name": "cam-nang-vnu",
+  "version": "2.0.0",
+  "description": "Cẩm Nang VNU - Ứng dụng hỗ trợ sinh viên tra cứu bản đồ, tìm địa điểm, xem cẩm nang và thực hành sống xanh trong khuôn viên Hòa Lạc",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js"
+  },
+  "keywords": [
+    "cam-nang-vnu",
+    "hoalac",
+    "vnu",
+    "sdg13",
+    "sdg11",
+    "mvc",
+    "pwa",
+    "mobile-first"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "ejs": "^6.0.1",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "multer": "^2.2.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

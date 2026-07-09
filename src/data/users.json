@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "studentId": "23020001",
+    "fullName": "Nguyễn Văn A",
+    "email": "student@example.com",
+    "passwordHash": "$2b$10$kwsr3fHw5ZT0izGB31aZReCjg9fD/Sl08vHPF3MmGxWlqJbFUh8tK",
+    "role": "student",
+    "createdAt": "2026-07-05T16:48:26.917Z"
+  },
+  {
+    "id": 2,
+    "studentId": "23010045",
+    "fullName": "duc",
+    "email": "ducl7559@gmail.com",
+    "passwordHash": "$2b$10$mmhoDT08Z6hIIIR0DCWRMOGv0FvzEFGO2xAGkkiBxOCwMQf7LjVUe",
+    "role": "student",
+    "createdAt": "2026-07-05T16:54:54.455Z"
+  },
+  {
+    "id": 3,
+    "studentId": "23010065",
+    "fullName": "duc",
+    "email": "nokk76795@gmail.com",
+    "passwordHash": "$2b$10$xpG90naD.eaYWHP3tKkC7u3SbxGpFPwuWLevVGlJ5x4scnBhZB122",
+    "role": "student",
+    "createdAt": "2026-07-06T06:40:38.772Z"
+  }
+]

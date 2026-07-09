@@ -1,0 +1,69 @@
+<section class="page-auth">
+  <div class="auth-header">
+    <a href="/" class="auth-brand">
+      <div class="auth-brand-icon">
+        <i data-lucide="book-open"></i>
+      </div>
+      <div class="auth-brand-text">
+        <span class="auth-brand-name">VNU Trong Tầm Tay</span>
+        <span class="auth-brand-sub">Cẩm nang số xanh</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="auth-body">
+    <div class="auth-icon-circle">
+      <i data-lucide="log-in"></i>
+    </div>
+    <h2 class="auth-title">Chào mừng trở lại</h2>
+    <p class="auth-subtitle">Đăng nhập để tiếp tục sử dụng VNU Trong Tầm Tay.</p>
+
+    <% if (data.error) { %>
+      <div class="msg-error">
+        <i data-lucide="alert-circle"></i>
+        <%= data.error %>
+      </div>
+    <% } %>
+
+    <% if (data.success) { %>
+      <div class="msg-success" style="margin: 0 0 16px;">
+        <i data-lucide="check-circle"></i>
+        <div class="msg-success-text">
+          <p><%= data.success %></p>
+        </div>
+      </div>
+    <% } %>
+
+    <form method="POST" action="/login" class="auth-form" id="loginForm">
+      <div class="form-group">
+        <label class="form-label">
+          <i data-lucide="id-card" class="form-label-icon"></i>
+          Mã sinh viên
+        </label>
+        <input type="text" name="studentId" class="form-input" placeholder="VD: 23020001" autocomplete="username" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">
+          <i data-lucide="lock" class="form-label-icon"></i>
+          Mật khẩu
+        </label>
+        <input type="password" name="password" class="form-input" placeholder="Nhập mật khẩu" autocomplete="current-password" required>
+      </div>
+
+      <button type="submit" class="primary-button full-width auth-btn">
+        <i data-lucide="log-in"></i>
+        Đăng nhập
+      </button>
+    </form>
+
+    <div class="auth-switch">
+      Chưa có tài khoản? <a href="/register">Đăng ký</a>
+    </div>
+
+    <div class="auth-note">
+      <i data-lucide="info" class="auth-note-icon"></i>
+      <span>Đây là hệ thống demo, chưa kết nối dữ liệu sinh viên chính thức.</span>
+    </div>
+  </div>
+</section>

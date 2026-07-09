@@ -1,0 +1,101 @@
+<section class="page-report">
+  <div class="page-header">
+    <h2><i data-lucide="message-square-warning"></i> Phản ánh</h2>
+    <p class="page-header-sub">Báo cáo vấn đề trong khuôn viên Hòa Lạc</p>
+  </div>
+
+  <% if (data.success) { %>
+    <div class="msg-success">
+      <i data-lucide="check-circle"></i>
+      <div class="msg-success-text">
+        <h4>Gửi phản ánh thành công!</h4>
+        <p>Cảm ơn bạn đã đóng góp. Phản ánh sẽ được xem xét sớm.</p>
+      </div>
+    </div>
+  <% } %>
+
+  <% if (typeof data.error !== 'undefined' && data.error) { %>
+    <div class="msg-error">
+      <i data-lucide="alert-circle"></i>
+      <%= data.error %>
+    </div>
+  <% } %>
+
+  <div class="auth-hint">
+    <i data-lucide="info"></i>
+    <span>Thông tin sinh viên được tự động lấy từ tài khoản đăng nhập để hỗ trợ theo dõi phản ánh.</span>
+  </div>
+
+  <!-- Form -->
+  <form method="POST" action="/report" class="report-form" id="reportForm">
+    <div class="form-group">
+      <label class="form-label">Họ tên</label>
+      <input type="text" name="name" class="form-input" value="<%= currentUser.fullName %>" readonly>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Loại phản ánh *</label>
+      <div class="report-chips" id="reportChips">
+        <label class="report-chip" data-val="ban-do-sai">
+          <input type="radio" name="category" value="ban-do-sai">
+          <i data-lucide="map-pin-off"></i> Marker sai vị trí
+        </label>
+        <label class="report-chip" data-val="rac-thai">
+          <input type="radio" name="category" value="rac-thai">
+          <i data-lucide="recycle"></i> Rác thải / Môi trường
+        </label>
+        <label class="report-chip" data-val="co-so-vat-chat">
+          <input type="radio" name="category" value="co-so-vat-chat">
+          <i data-lucide="wrench"></i> Cơ sở vật chất hỏng
+        </label>
+        <label class="report-chip" data-val="bien-chi-dan">
+          <input type="radio" name="category" value="bien-chi-dan">
+          <i data-lucide="signpost"></i> Biển chỉ dẫn
+        </label>
+        <label class="report-chip" data-val="khac">
+          <input type="radio" name="category" value="khac">
+          <i data-lucide="help-circle"></i> Khác
+        </label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Vị trí *</label>
+      <input type="text" name="location" class="form-input" placeholder="VD: Gần nhà ăn số 1" required value="<%= (typeof data.formData !== 'undefined' && data.formData) ? data.formData.location || '' : '' %>">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Mô tả chi tiết *</label>
+      <textarea name="description" class="form-textarea" placeholder="Mô tả vấn đề bạn gặp phải..." required><%= (typeof data.formData !== 'undefined' && data.formData) ? data.formData.description || '' : '' %></textarea>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Email / SĐT</label>
+      <input type="text" name="contact" class="form-input" value="<%= currentUser.email %>" readonly>
+    </div>
+
+    <button type="submit" class="primary-button full-width">
+      <i data-lucide="send"></i> Gửi phản ánh
+    </button>
+  </form>
+
+  <% if (data.reports.length > 0) { %>
+    <div class="section-title"><h3>Phản ánh gần đây</h3></div>
+    <div class="report-list">
+      <% data.reports.slice(-5).reverse().forEach(function(r) { %>
+        <div class="report-item">
+          <div class="report-item-head">
+            <span class="report-status-badge status-<%= r.status %>">
+              <% if (r.status === 'pending') { %>Chờ xử lý<% } else if (r.status === 'in-progress') { %>Đang xử lý<% } else { %>Đã xong<% } %>
+            </span>
+            <span class="report-item-date"><%= r.createdAt ? r.createdAt.split('T')[0] : '' %></span>
+          </div>
+          <h4><%= r.category %></h4>
+          <p><%= r.description %></p>
+        </div>
+      <% }); %>
+    </div>
+  <% } %>
+
+  <%- include('../partials/footer') %>
+</section>

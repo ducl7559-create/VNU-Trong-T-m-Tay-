@@ -1,0 +1,113 @@
+[
+  {
+    "id": 1,
+    "title": "Tuần đầu lên Hòa Lạc cần biết gì?",
+    "summary": "Những điều quan trọng nhất khi bạn lần đầu đặt chân đến campus Hòa Lạc.",
+    "content": [
+      "Mang theo giấy tờ: CCCD, giấy báo nhập học, ảnh 3x4 (ít nhất 6 tấm)",
+      "Đăng ký KTX sớm qua cổng thông tin sinh viên, phòng hết rất nhanh",
+      "Tải app bản đồ campus hoặc lưu sẵn hướng dẫn để không bị lạc",
+      "Mua SIM 4G nếu chưa có, sóng wifi KTX giờ cao điểm có thể chậm",
+      "Chuẩn bị đồ cá nhân: chăn mỏng, quạt mini, ổ cắm chia, móc phơi đồ",
+      "Liên hệ nhóm Facebook/Zalo sinh viên Hòa Lạc để hỏi đáp nhanh",
+      "Ghi nhớ số điện thoại phòng y tế, bảo vệ, và tổng đài hỗ trợ sinh viên"
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Cách tìm phòng học tại Hòa Lạc",
+    "summary": "Hướng dẫn đọc mã phòng và tìm đường đến lớp nhanh nhất.",
+    "content": [
+      "Mã phòng gồm 3 phần: Tòa nhà - Tầng - Số phòng (VD: GĐ2-301 = Giảng đường 2, tầng 3, phòng 01)",
+      "Xem lịch học trên cổng thông tin sinh viên, chú ý cột 'Phòng học'",
+      "Đến sớm 10-15 phút buổi đầu tiên để làm quen đường đi",
+      "Các tòa nhà đều có sơ đồ tầng ở sảnh, hỏi bảo vệ nếu không tìm thấy",
+      "Tải bản đồ campus trong app Cẩm Nang VNU để xem vị trí các tòa nhà",
+      "Nếu phòng học bị đổi, kiểm tra thông báo trên bảng tin hoặc email trường"
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Cách đi xe buýt từ Hà Nội lên Hòa Lạc",
+    "summary": "Hướng dẫn chi tiết tuyến xe buýt, giờ chạy, và giá vé.",
+    "content": [
+      "Tuyến 74: Bến xe Mỹ Đình → Hòa Lạc. Giờ chạy 5:30 - 21:00. Giá vé: 9.000đ",
+      "Tuyến 107: Bến xe Kim Mã → Hòa Lạc (qua Đại lộ Thăng Long). Giá vé: 9.000đ",
+      "Dùng thẻ sinh viên để mua vé tháng giá ưu đãi (khoảng 100.000đ/tháng)",
+      "Giờ cao điểm (7h-8h sáng, 17h-18h chiều): xe đông, nên đi sớm 15 phút",
+      "Xe buýt dừng tại cổng chính campus, từ đó đi bộ hoặc đón xe nội khu",
+      "Ứng dụng BusMap hoặc Tìm Buýt HN giúp xem vị trí xe buýt theo thời gian thực",
+      "Đi xe buýt thay xe máy giúp giảm 2.3kg CO2 mỗi chuyến — hành động vì SDG 13!"
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Hướng dẫn sử dụng nhà ăn sinh viên",
+    "summary": "Cách gọi món, thanh toán, và những lưu ý khi ăn tại nhà ăn campus.",
+    "content": [
+      "Có 2 nhà ăn chính: Nhà ăn số 1 (gần trung tâm) và Nhà ăn số 2 (phía Nam)",
+      "Giờ phục vụ: Sáng 6:30-8:30, Trưa 11:00-13:30, Tối 17:00-19:30",
+      "Giá cơm suất: 15.000đ - 35.000đ. Trả bằng tiền mặt hoặc thẻ sinh viên",
+      "Gọi món tại quầy, nhận phiếu, chờ gọi số. Tự dọn khay sau khi ăn xong",
+      "Mang theo hộp cơm cá nhân nếu muốn mang về, một số quầy tính thêm phí hộp",
+      "Nước uống miễn phí tại bình nước lọc, hãy dùng bình cá nhân thay cốc giấy",
+      "Phân loại rác đúng thùng: thức ăn thừa → thùng xanh, giấy/nhựa → thùng vàng"
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Checklist đi học mỗi ngày",
+    "summary": "Danh sách những thứ cần mang và cần kiểm tra trước khi rời KTX.",
+    "content": [
+      "✅ Thẻ sinh viên (bắt buộc để vào cổng, mượn sách, ăn nhà ăn)",
+      "✅ Laptop / tablet đã sạc đầy pin",
+      "✅ Sổ tay, bút, tai nghe",
+      "✅ Bình nước cá nhân (có trạm nước miễn phí trong campus)",
+      "✅ Ô/áo mưa (thời tiết Hòa Lạc hay mưa bất chợt)",
+      "✅ Kiểm tra lịch học trên app/cổng thông tin: phòng học, giờ học",
+      "✅ Tắt điều hòa, quạt, rút sạc trước khi rời phòng KTX — tiết kiệm điện!",
+      "✅ Khóa cửa phòng cẩn thận"
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Làm gì khi bị lạc trong campus?",
+    "summary": "Hướng dẫn xử lý khi không tìm được đường trong khuôn viên Hòa Lạc.",
+    "content": [
+      "Bình tĩnh! Campus Hòa Lạc rộng nhưng có hệ thống biển chỉ dẫn",
+      "Mở app Cẩm Nang VNU → vào Bản đồ để xem vị trí các tòa nhà",
+      "Hỏi sinh viên hoặc bảo vệ gần nhất, mọi người rất thân thiện",
+      "Tìm biển chỉ dẫn màu xanh tại các ngã rẽ chính trong campus",
+      "Nếu trời tối, đi theo đường có đèn chiếu sáng, tránh khu vực vắng",
+      "Gọi hotline bảo vệ campus nếu cần hỗ trợ khẩn cấp",
+      "Lưu sẵn bản đồ offline trên điện thoại phòng khi mất sóng"
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Cách sống xanh trong khuôn viên Hòa Lạc",
+    "summary": "7 hành động đơn giản giúp bạn giảm phát thải carbon hàng ngày.",
+    "content": [
+      "🚌 Đi xe buýt hoặc xe đạp thay xe máy — giảm 2.3kg CO2/chuyến",
+      "💧 Mang bình nước cá nhân, dùng trạm nước miễn phí thay mua chai nhựa",
+      "♻️ Phân loại rác đúng 4 thùng: hữu cơ, tái chế, nguy hại, còn lại",
+      "💡 Tắt đèn, điều hòa, rút sạc khi rời phòng KTX",
+      "🌱 Tham gia CLB Môi trường, trồng cây tại Vườn sinh thái campus",
+      "🛍️ Mang túi vải khi đi mua đồ, từ chối túi nilon dùng một lần",
+      "Báo cáo vấn đề môi trường qua app Cẩm Nang VNU → mục Phản ánh"
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Mẹo tiết kiệm chi phí sinh hoạt",
+    "summary": "Cách quản lý tài chính thông minh cho sinh viên Hòa Lạc.",
+    "content": [
+      "Ăn nhà ăn sinh viên thay quán ngoài: tiết kiệm 50-70% chi phí ăn uống",
+      "Mua vé xe buýt tháng: 100.000đ/tháng thay vì 9.000đ × 40 lượt = 360.000đ",
+      "Dùng chung sách giáo trình với bạn cùng lớp hoặc mua sách cũ",
+      "Giặt đồ chung với bạn cùng phòng để chia phí và tiết kiệm nước",
+      "Tận dụng wifi campus thay vì dùng 4G, đặc biệt khi tải tài liệu lớn",
+      "Theo dõi nhóm Zalo 'Đồ cũ Hòa Lạc' để mua bán đồ dùng giá rẻ"
+    ]
+  }
+]

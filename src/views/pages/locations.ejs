@@ -1,0 +1,65 @@
+<% var catLabels = { study: 'Học tập', transport: 'Di chuyển', food: 'Ăn uống', support: 'Hỗ trợ', green: 'Sống xanh' }; %>
+<% var catIcons = { study: 'graduation-cap', transport: 'bus', food: 'utensils', support: 'building', green: 'leaf' }; %>
+<% var catColors = { study: 'icon-green', transport: 'icon-blue', food: 'icon-orange', support: 'icon-cyan', green: 'icon-teal' }; %>
+
+<section class="page-locations">
+  <div class="page-header">
+    <h2><i data-lucide="map-pin"></i> Địa điểm</h2>
+    <p class="page-header-sub">Tìm kiếm quanh campus Hòa Lạc</p>
+  </div>
+
+  <div class="search-bar">
+    <form method="GET" action="/locations">
+      <div class="search-wrap">
+        <i data-lucide="search"></i>
+        <input type="text" name="q" placeholder="Tìm địa điểm..." value="<%= data.query %>" class="search-input" id="searchInput">
+      </div>
+    </form>
+  </div>
+
+  <div class="chip-row">
+    <a href="/locations" class="chip <%= !data.category ? 'chip-active' : '' %>"><i data-lucide="layers"></i> Tất cả</a>
+    <a href="/locations?category=study" class="chip <%= data.category === 'study' ? 'chip-active' : '' %>"><i data-lucide="graduation-cap"></i> Học tập</a>
+    <a href="/locations?category=food" class="chip <%= data.category === 'food' ? 'chip-active' : '' %>"><i data-lucide="utensils"></i> Ăn uống</a>
+    <a href="/locations?category=transport" class="chip <%= data.category === 'transport' ? 'chip-active' : '' %>"><i data-lucide="bus"></i> Di chuyển</a>
+    <a href="/locations?category=support" class="chip <%= data.category === 'support' ? 'chip-active' : '' %>"><i data-lucide="building"></i> Hỗ trợ</a>
+    <a href="/locations?category=green" class="chip <%= data.category === 'green' ? 'chip-active' : '' %>"><i data-lucide="leaf"></i> Sống xanh</a>
+  </div>
+
+  <% if (data.locations.length === 0) { %>
+    <div class="empty-state">
+      <i data-lucide="map-pin-off" class="empty-icon-svg"></i>
+      <h2>Không tìm thấy</h2>
+      <p>Thử tìm với từ khóa khác</p>
+      <a href="/locations" class="primary-button">Xem tất cả</a>
+    </div>
+  <% } else { %>
+    <div class="result-count"><%= data.locations.length %> địa điểm</div>
+    <% data.locations.forEach(function(loc) { %>
+      <div class="loc-card">
+        <div class="icon-circle <%= catColors[loc.category] || 'icon-green' %>">
+          <i data-lucide="<%= catIcons[loc.category] || 'map-pin' %>"></i>
+        </div>
+        <div class="loc-card-body">
+          <div class="loc-card-cat" style="display: flex; align-items: center; justify-content: space-between;">
+            <span><%= catLabels[loc.category] || loc.category %></span>
+            <% if (loc.roomPreview && loc.roomPreview.enabled) { %>
+              <span class="room-preview-card-badge" style="background: rgba(52, 211, 153, 0.18); color: var(--primary-dark); font-size: 11px; padding: 2px 8px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px; font-weight: 700;">
+                <i data-lucide="image" style="width: 12px; height: 12px;"></i> Room Preview
+              </span>
+            <% } %>
+          </div>
+          <div class="loc-card-name"><%= loc.name %></div>
+          <div class="loc-card-type"><%= loc.type %></div>
+          <p class="loc-card-desc"><%= loc.description %></p>
+          <div class="loc-card-actions">
+            <a href="/map" class="loc-btn loc-btn-map"><i data-lucide="map"></i> Bản đồ</a>
+            <a href="/locations/<%= loc.id %>" class="loc-btn loc-btn-detail"><i data-lucide="info"></i> Chi tiết</a>
+          </div>
+        </div>
+      </div>
+    <% }); %>
+  <% } %>
+
+  <%- include('../partials/footer') %>
+</section>

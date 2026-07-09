@@ -1,0 +1,51 @@
+[
+  {
+    "day": 1,
+    "title": "Bỏ rác đúng nơi quy định",
+    "description": "Quan sát và bỏ rác vào đúng thùng trong khuôn viên.",
+    "category": "waste",
+    "icon": "trash-2"
+  },
+  {
+    "day": 2,
+    "title": "Mang bình nước cá nhân",
+    "description": "Sử dụng bình nước cá nhân để giảm rác thải nhựa.",
+    "category": "plastic",
+    "icon": "cup-soda"
+  },
+  {
+    "day": 3,
+    "title": "Đi bộ trong nội khu",
+    "description": "Ưu tiên đi bộ cho các quãng đường ngắn trong khuôn viên.",
+    "category": "transport",
+    "icon": "footprints"
+  },
+  {
+    "day": 4,
+    "title": "Sử dụng xe buýt",
+    "description": "Tìm trạm xe buýt trên bản đồ và ưu tiên phương tiện công cộng khi phù hợp.",
+    "category": "transport",
+    "icon": "bus"
+  },
+  {
+    "day": 5,
+    "title": "Giảm đồ nhựa dùng một lần",
+    "description": "Hạn chế dùng ly nhựa, ống hút nhựa hoặc chai nhựa dùng một lần.",
+    "category": "plastic",
+    "icon": "recycle"
+  },
+  {
+    "day": 6,
+    "title": "Tìm một điểm xanh",
+    "description": "Mở bản đồ xanh và ghi nhớ một điểm xanh trong khuôn viên.",
+    "category": "map",
+    "icon": "map-pin"
+  },
+  {
+    "day": 7,
+    "title": "Thu gom pin đúng nơi quy định",
+    "description": "Nếu có pin cũ, hãy mang đến điểm thu gom phù hợp. Nếu chưa có, hãy ghi nhớ vị trí điểm thu gom.",
+    "category": "waste",
+    "icon": "battery-charging"
+  }
+]

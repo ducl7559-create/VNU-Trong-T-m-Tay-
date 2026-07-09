@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cẩm Nang VNU - Ứng dụng hỗ trợ sinh viên tra cứu bản đồ, tìm địa điểm, xem cẩm nang và thực hành sống xanh trong khuôn viên Hòa Lạc.">
+  <meta name="theme-color" content="#047857">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Cẩm Nang VNU">
+
+  <title><%= title %> | Cẩm Nang VNU</title>
+
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/images/icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <% if (currentPath === '/map') { %>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <% } %>
+
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <% if (currentPath !== '/login' && currentPath !== '/register') { %>
+      <%- include('../partials/topbar', { currentPath }) %>
+    <% } %>
+
+    <main class="app-content">
+      <% if (typeof page !== 'undefined' && page) { %>
+        <%- include('../' + page, { data: typeof data !== 'undefined' ? data : {} }) %>
+      <% } else if (typeof body !== 'undefined') { %>
+        <%- body %>
+      <% } %>
+    </main>
+
+    <% if (typeof currentUser !== 'undefined' && currentUser && currentPath !== '/login' && currentPath !== '/register') { %>
+      <%- include('../partials/bottom-nav', { currentPath }) %>
+    <% } %>
+  </div>
+
+  <% if (currentPath === '/map') { %>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <% } %>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="/js/main.js"></script>
+  <% if (currentPath === '/map') { %>
+  <script src="/js/map.js"></script>
+  <% } %>
+</body>
+</html>

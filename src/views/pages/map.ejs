@@ -1,0 +1,113 @@
+<section class="page-map">
+  <div class="map-toolbar">
+    <div class="map-search">
+      <i data-lucide="search" class="map-search-icon"></i>
+      <input type="text" id="mapSearch" class="map-search-input" placeholder="Tìm địa điểm trên bản đồ...">
+    </div>
+
+    <div class="layer-switch">
+      <button class="layer-btn active" data-layer="phan-khu">
+        <i data-lucide="layout-grid"></i> Phân khu
+      </button>
+      <button class="layer-btn" data-layer="quy-hoach">
+        <i data-lucide="map"></i> Quy hoạch
+      </button>
+    </div>
+
+    <div class="chip-row" id="mapChips">
+      <button class="chip chip-active" data-cat="all"><i data-lucide="layers"></i> Tất cả</button>
+      <button class="chip" data-cat="study"><i data-lucide="graduation-cap"></i> Học tập</button>
+      <button class="chip" data-cat="transport"><i data-lucide="bus"></i> Di chuyển</button>
+      <button class="chip" data-cat="food"><i data-lucide="utensils"></i> Ăn uống</button>
+      <button class="chip" data-cat="support"><i data-lucide="building"></i> Hỗ trợ</button>
+      <button class="chip" data-cat="green"><i data-lucide="leaf"></i> Sống xanh</button>
+    </div>
+  </div>
+
+  <div style="position:relative;">
+    <div id="campus-map"></div>
+
+    <div class="map-float-btns">
+      <button class="map-fab" id="btnToggleLabels" title="Ẩn/Hiện tên">
+        <i data-lucide="tags"></i>
+      </button>
+      <button class="map-fab" id="btnEditMode" title="Chỉnh vị trí">
+        <i data-lucide="move"></i>
+      </button>
+      <button class="map-fab" id="btnReset" title="Reset view">
+        <i data-lucide="refresh-cw"></i>
+      </button>
+      <button class="map-fab" id="btnCoord" title="Lấy tọa độ">
+        <i data-lucide="crosshair"></i>
+      </button>
+    </div>
+
+    <div class="map-edit-banner" id="mapEditBanner">
+      Kéo thả marker để chọn vị trí mới
+    </div>
+
+    <div class="coord-box" id="coordBox">
+      Layer: <span id="coordLayer">-</span><br>
+      x: <span id="coordX">-</span>, y: <span id="coordY">-</span>
+    </div>
+  </div>
+
+  <div class="map-note">
+    Bản đồ nội khu trực quan phục vụ tra cứu. Vị trí điểm được đặt theo ảnh bản đồ và sẽ được chuẩn hóa thêm.
+  </div>
+
+  <!-- Location data for JS -->
+  <script>
+    window.__LOCATIONS__ = <%- JSON.stringify(data.locations) %>;
+  </script>
+
+  <!-- Edit Mode Panel -->
+  <div class="map-edit-panel" id="mapEditPanel">
+    <div class="map-edit-header">
+      <h3>Cập nhật vị trí marker</h3>
+      <p>Kiểm tra vị trí mới và lưu lại</p>
+    </div>
+    <div class="map-edit-body">
+      <div>Địa điểm: <strong id="editPanelName"></strong></div>
+      <div>Bản đồ: <strong id="editPanelLayer"></strong></div>
+      <div>Tọa độ mới: x: <strong id="editPanelX"></strong>, y: <strong id="editPanelY"></strong></div>
+    </div>
+    <div class="map-edit-actions">
+      <button class="primary-button full-width" id="btnSaveMarker" style="flex: 1;">Lưu vị trí</button>
+      <button class="secondary-button full-width" id="btnCancelMarker" style="flex: 1;">Hủy</button>
+    </div>
+  </div>
+
+  <div id="toastMsg" class="toast-msg"></div>
+
+  <!-- Room Preview Bottom Sheet -->
+  <div id="roomPreviewSheet" class="room-preview-sheet" hidden>
+    <div class="room-preview-backdrop" onclick="closeRoomPreview()"></div>
+    <div class="room-preview-panel">
+      <div class="room-preview-header">
+        <button class="room-preview-close" onclick="closeRoomPreview()">
+          <i data-lucide="x"></i>
+        </button>
+        <h3 id="rpTitle" class="room-preview-title"></h3>
+        <div class="room-preview-badge-concept"><i data-lucide="image"></i> Ảnh concept</div>
+        <p id="rpNote" class="room-preview-note"></p>
+      </div>
+      
+      <div class="room-preview-content">
+        <div id="rpTabs" class="room-preview-tabs">
+          <!-- Tabs rendered by JS -->
+        </div>
+        
+        <div id="rpGallery" class="room-preview-gallery">
+          <!-- Images rendered by JS -->
+        </div>
+        
+        <div class="room-preview-actions">
+          <a href="#" id="rpDetailBtn" class="btn btn-primary w-100 mt-3" style="display: flex; justify-content: center; align-items: center; gap: 8px;">
+            <i data-lucide="map-pin"></i> Xem chi tiết địa điểm
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

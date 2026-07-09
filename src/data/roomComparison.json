@@ -1,0 +1,32 @@
+{
+  "id": "ussh-hanoi-basic-comparison",
+  "title": "So sánh không gian học tập",
+  "subtitle": "Quan sát bước đầu về phòng học và tổng quan cơ sở USSH Hà Nội.",
+  "isDemo": true,
+  "note": "Dữ liệu hiện là bản prototype. Nhóm sẽ bổ sung ảnh Hòa Lạc và tiêu chí so sánh đầy đủ hơn trong phiên bản sau.",
+  "items": [
+    {
+      "id": "classroom",
+      "label": "Phòng học",
+      "icon": "presentation",
+      "image": "/images/compare/ussh-hanoi-classroom.jpg",
+      "title": "Không gian phòng học",
+      "description": "Phòng học có sức chứa lớn, phù hợp các lớp đông sinh viên. Không gian có bàn ghế dài, cửa sổ lớn, quạt trần và thiết bị trình chiếu cơ bản.",
+      "tags": ["Lớp học", "Đông sinh viên", "Không gian học tập"]
+    },
+    {
+      "id": "building",
+      "label": "Tổng quan cơ sở",
+      "icon": "building-2",
+      "image": "/images/compare/ussh-hanoi-building.jpg",
+      "title": "Tổng quan cơ sở USSH Hà Nội",
+      "description": "Cơ sở USSH Hà Nội nằm trong không gian đô thị, có hệ thống tòa nhà học tập tập trung và thuận tiện cho sinh viên di chuyển trong nội thành.",
+      "tags": ["Cơ sở Hà Nội", "Tòa nhà học tập", "Không gian đô thị"]
+    }
+  ],
+  "futureUpdate": [
+    "Bổ sung ảnh phòng học Hòa Lạc",
+    "Bổ sung ảnh tòa nhà/cơ sở Hòa Lạc",
+    "Thêm tiêu chí so sánh về di chuyển, không gian xanh, tiện ích và mức độ thuận tiện"
+  ]
+}

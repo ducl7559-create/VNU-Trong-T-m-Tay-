@@ -1,0 +1,183 @@
+<% var catLabels = { study: 'Học tập', transport: 'Di chuyển', food: 'Ăn uống', support: 'Hỗ trợ', green: 'Sống xanh' }; %>
+
+<section class="page-location-detail">
+  <a href="/locations" class="detail-back">
+    <i data-lucide="arrow-left"></i> Quay lại
+  </a>
+
+  <div class="detail-hero">
+    <span class="detail-cat-badge"><%= catLabels[data.location.category] || data.location.type %></span>
+    <h2 class="detail-name"><%= data.location.name %></h2>
+  </div>
+
+  <div class="detail-body">
+    <p class="detail-desc"><%= data.location.description %></p>
+
+    <div class="detail-info">
+      <div class="detail-row">
+        <div class="icon-circle icon-green"><i data-lucide="tag"></i></div>
+        <div>
+          <span class="detail-label">Loại</span>
+          <span class="detail-value"><%= data.location.type %></span>
+        </div>
+      </div>
+      <div class="detail-row">
+        <div class="icon-circle icon-blue"><i data-lucide="layers"></i></div>
+        <div>
+          <span class="detail-label">Danh mục</span>
+          <span class="detail-value"><%= catLabels[data.location.category] || data.location.category %></span>
+        </div>
+      </div>
+      <div class="detail-row">
+        <div class="icon-circle icon-orange"><i data-lucide="file-text"></i></div>
+        <div>
+          <span class="detail-label">Ghi chú</span>
+          <span class="detail-value"><%= data.location.note %></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <% if (data.location.roomPreview && data.location.roomPreview.enabled) { %>
+    <div class="detail-room-preview mt-4" style="padding: 0 20px; margin-bottom: 24px;">
+      <h3 class="detail-section-title" style="display: flex; align-items: center; gap: 8px; font-size: 18px; margin-bottom: 8px;"><i data-lucide="image"></i> <%= data.location.roomPreview.title %></h3>
+      <div class="room-preview-badge-concept" style="display: inline-flex; align-items: center; gap: 4px; background: rgba(245, 158, 11, 0.15); color: #d97706; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-bottom: 12px;">
+        <i data-lucide="image" style="width: 14px; height: 14px;"></i> Ảnh concept
+      </div>
+      <p class="detail-note room-preview-note-box" style="background: var(--surface-muted); padding: 12px; border-radius: 12px; font-size: 14px; color: var(--text-muted); margin-bottom: 20px; line-height: 1.5;">
+        <%= data.location.roomPreview.description %>
+      </p>
+      
+      <div class="room-preview-accordion" style="display: flex; flex-direction: column; gap: 12px;">
+        <% data.location.roomPreview.categories.forEach((cat, idx) => { %>
+          <div class="rp-acc-item <%= idx === 0 ? 'active' : '' %>" style="border: 1px solid rgba(0,0,0,0.05); border-radius: 16px; overflow: hidden; background: var(--surface-card);">
+            <div class="rp-acc-header" onclick="this.parentElement.classList.toggle('active')" style="padding: 16px; display: flex; justify-content: space-between; align-items: center; font-weight: 700; cursor: pointer; background: rgba(52, 211, 153, 0.05);">
+              <span style="display: flex; align-items: center; gap: 8px;"><i data-lucide="<%= cat.icon %>"></i> <%= cat.label %></span>
+              <i data-lucide="chevron-down" class="rp-acc-icon" style="transition: transform 0.3s;"></i>
+            </div>
+            <div class="rp-acc-body" style="display: <%= idx === 0 ? 'block' : 'none' %>; padding: 16px;">
+              <% if (cat.images && cat.images.length > 0) { %>
+                <div class="rp-acc-gallery" style="display: flex; flex-direction: column; gap: 16px;">
+                  <% cat.images.forEach(img => { %>
+                    <div class="room-preview-card">
+                      <img src="<%= img.src %>" alt="<%= img.caption %>" class="room-preview-image" onerror="handleRoomPreviewImageError(this)">
+                      <div class="room-preview-caption"><%= img.caption %></div>
+                    </div>
+                  <% }); %>
+                </div>
+              <% } else { %>
+                <div class="room-preview-placeholder">Không có ảnh nào trong danh mục này</div>
+              <% } %>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    </div>
+    
+    <script>
+      function handleRoomPreviewImageError(imgElement) {
+        const parent = imgElement.parentElement;
+        parent.innerHTML = `
+          <div class="room-preview-placeholder">
+            <i data-lucide="image-off"></i>
+            <p>Hình ảnh đang được cập nhật</p>
+          </div>
+          ${parent.querySelector('.room-preview-caption').outerHTML}
+        `;
+        if (typeof lucide !== 'undefined') {
+          lucide.createIcons({ root: parent });
+        }
+      }
+      
+      // Handle accordion toggle
+      document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.rp-acc-header').forEach(header => {
+          header.onclick = function() {
+            const item = this.parentElement;
+            const body = item.querySelector('.rp-acc-body');
+            const icon = item.querySelector('.rp-acc-icon');
+            
+            if (item.classList.contains('active')) {
+              item.classList.remove('active');
+              body.style.display = 'none';
+              icon.style.transform = 'rotate(0deg)';
+            } else {
+              item.classList.add('active');
+              body.style.display = 'block';
+              icon.style.transform = 'rotate(180deg)';
+            }
+          };
+          
+          // Initial state for active items
+          if (header.parentElement.classList.contains('active')) {
+            const icon = header.querySelector('.rp-acc-icon');
+            if (icon) icon.style.transform = 'rotate(180deg)';
+          }
+        });
+      });
+    </script>
+  <% } %>
+
+  <% if (data.roomComparison && data.roomComparison.items && data.roomComparison.items.length > 0) { %>
+    <div class="room-compare-section" style="padding: 0 20px; margin-bottom: 24px;">
+      <div class="room-compare-header">
+        <h3 class="room-compare-title" style="display: flex; align-items: center; gap: 8px;">
+          <i data-lucide="columns-2"></i> <%= data.roomComparison.title %>
+        </h3>
+        <p class="room-compare-subtitle"><%= data.roomComparison.subtitle %></p>
+        <% if (data.roomComparison.isDemo) { %>
+          <div class="room-compare-note">
+            <i data-lucide="info" style="width: 14px; height: 14px; display: inline; vertical-align: middle; margin-right: 4px;"></i>
+            <%= data.roomComparison.note %>
+          </div>
+        <% } %>
+      </div>
+
+      <div class="room-compare-list">
+        <% data.roomComparison.items.forEach(function(item) { %>
+          <div class="room-compare-card">
+            <img
+              src="<%= item.image %>"
+              alt="<%= item.title %>"
+              class="room-compare-image"
+              onerror="this.style.display='none'; var p=this.nextElementSibling; if(p) p.style.display='flex';"
+            >
+            <div class="room-compare-placeholder" style="display: none; aspect-ratio: 4/3; align-items: center; justify-content: center; flex-direction: column; gap: 8px; background: var(--surface-muted); color: var(--text-muted); font-size: 13px; border-radius: 0;">
+              <i data-lucide="image-off" style="width: 32px; height: 32px;"></i>
+              <span>Ảnh đang chờ cập nhật</span>
+            </div>
+            <div class="room-compare-body">
+              <div class="room-compare-label">
+                <i data-lucide="<%= item.icon %>" style="width: 14px; height: 14px;"></i>
+                <%= item.label %>
+              </div>
+              <h4 class="room-compare-card-title"><%= item.title %></h4>
+              <p class="room-compare-description"><%= item.description %></p>
+              <% if (item.tags && item.tags.length > 0) { %>
+                <div class="room-compare-tags">
+                  <% item.tags.forEach(function(tag) { %>
+                    <span class="room-compare-tag"><%= tag %></span>
+                  <% }); %>
+                </div>
+              <% } %>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+
+      <% if (data.roomComparison.isDemo) { %>
+        <div style="margin-top: 12px; display: inline-flex; align-items: center; gap: 4px; background: rgba(245, 158, 11, 0.15); color: #d97706; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;">
+          <i data-lucide="flask-conical" style="width: 14px; height: 14px;"></i> Prototype
+        </div>
+      <% } %>
+    </div>
+  <% } %>
+
+  <div class="detail-actions">
+    <a href="/map" class="primary-button full-width">
+      <i data-lucide="map"></i> Xem trên bản đồ
+    </a>
+  </div>
+
+  <%- include('../partials/footer') %>
+</section>
